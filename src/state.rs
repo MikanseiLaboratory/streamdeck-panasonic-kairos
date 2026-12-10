@@ -13,6 +13,7 @@ use crate::pool::{ConnectionStatus, EndpointKey, Pool, Work};
 use crate::settings::{ActionSettings, EndpointInfo, ListItem, PiMessage, PiOut};
 use crate::tally::{image_data_uri, TallyBinding, TallyLight};
 
+#[derive(Clone)]
 struct KeyWatch {
     endpoint: Option<EndpointKey>,
     binding: TallyBinding,
