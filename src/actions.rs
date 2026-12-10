@@ -391,7 +391,7 @@ macro_rules! kairos_action {
                 ctx: &ActionContext<'_, Self::Settings, Self::State>,
             ) -> SdResult<()> {
                 let context = ctx.identity().context.clone();
-                ctx.state().watch_key($uuid, &context, ctx.settings());
+                ctx.state().watch_key($uuid, &context, &ctx.settings());
                 Ok(())
             }
 
