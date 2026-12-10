@@ -33,3 +33,6 @@ jobs:
 
       - name: Build
         run: cargo build --release
+
+      - name: Check Marketplace requirements
+        run: node tools/marketplace/check-marketplace.mjs

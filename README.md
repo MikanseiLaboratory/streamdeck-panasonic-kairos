@@ -17,3 +17,18 @@ Elgato Stream DeckからPanasonic KAIROSをREST APIで操作するプラグイ�
 - 同じ `(host, port, password, https)` のキーは HTTP 接続を共有します。
 - 切断時は 1s → 2s → 4s …（上限 30s）で再接続します。
 - キーが画面から消えてもすぐには切断せず、約 30 秒のアイドル後に接続を閉じます。
+
+## Requirements
+
+- Stream Deck 7.1 or later
+- Windows 10 or 11 (64-bit), macOS 13 Ventura or later
+- A Panasonic KAIROS reachable over the network
+
+## Icons and Marketplace assets
+
+```sh
+cd tools/marketplace && npm install
+npm run icons     # plugin, category and per-action icons, key faces
+npm run listing   # marketplace/ app icon, thumbnail and gallery
+npm run check     # manifest and asset rules
+```

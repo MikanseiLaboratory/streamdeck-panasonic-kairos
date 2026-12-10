@@ -1,149 +1,256 @@
 {
-  "SDKVersion": 2,
-  "Author": "未完成成果物研究所",
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "dev.mikanseilaboratory.kairos",
+  "Name": "KAIROS Remote",
+  "Author": "MikanseiLaboratory",
+  "Description": "KAIROS Remote puts a Panasonic KAIROS on your Stream Deck. Fire macros and scene actions, recall snapshots, run cut and auto on the main and layer buses, and see which input is live, all from the deck.\n\nKeys carry live tally: they follow the KAIROS program and preview buses, so the operator sees the same state the switcher does. Dials on Stream Deck + select AUX, layer and still sources with the live name on the strip.\n\n- Macros, scene macros, snapshots and scene actions\n- Cut and Auto on the main bus, plus layer cut and layer auto\n- AUX, layer and force source selection\n- Media stills, player control and audio mute\n- Input tally keys and multiviewer presets\n- Keys and Stream Deck + dials\n\nRequirements: a Panasonic KAIROS reachable over the network, Stream Deck 7.1 or later, Windows 10 or 11 (64-bit) or macOS 13 Ventura or later. The plugin only talks to your KAIROS on your own network and collects no data.\n\nListing artwork was created with AI assistance and edited by hand.",
+  "Version": "0.2.0.0",
+  "Icon": "images/plugin",
+  "Category": "KAIROS Remote",
+  "CategoryIcon": "images/category",
   "CodePath": "bin/plugin",
   "CodePathWin": "bin/plugin.exe",
   "CodePathMac": "bin/plugin",
-  "Description": "Control Panasonic KAIROS from Stream Deck (unofficial).",
-  "Name": "Panasonic Kairos [MikanseiLaboratory]",
-  "Icon": "images/plugin",
-  "Category": "Panasonic Kairos [MikanseiLaboratory]",
-  "CategoryIcon": "images/plugin",
-  "UUID": "dev.mikanseilaboratory.kairos",
-  "Version": "0.1.0.0",
+  "SupportURL": "https://github.com/MikanseiLaboratory/streamdeck-panasonic-kairos/issues",
+  "URL": "https://github.com/MikanseiLaboratory/streamdeck-panasonic-kairos",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
   "OS": [
-    { "Platform": "windows", "MinimumVersion": "10" },
-    { "Platform": "mac", "MinimumVersion": "10.15" }
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13"
+    }
   ],
-  "Software": { "MinimumVersion": "6.4" },
   "Actions": [
     {
-      "Icon": "images/plugin",
-      "Name": "Play Macro",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Play, stop, or record a KAIROS macro",
       "UUID": "dev.mikanseilaboratory.kairos.macro",
-      "PropertyInspectorPath": "propertyinspector/macro.html"
+      "Name": "Play Macro",
+      "Icon": "images/actions/macro",
+      "Tooltip": "Play, stop, or record a KAIROS macro",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/macro"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Scene Macro",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Play, stop, or record a scene-scoped macro",
       "UUID": "dev.mikanseilaboratory.kairos.scene-macro",
-      "PropertyInspectorPath": "propertyinspector/scene_macro.html"
+      "Name": "Scene Macro",
+      "Icon": "images/actions/scene-macro",
+      "Tooltip": "Play, stop, or record a scene-scoped macro",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/scene-macro"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Recall Snapshot",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Recall a scene snapshot",
       "UUID": "dev.mikanseilaboratory.kairos.snapshot",
-      "PropertyInspectorPath": "propertyinspector/snapshot.html"
+      "Name": "Recall Snapshot",
+      "Icon": "images/actions/snapshot",
+      "Tooltip": "Recall a scene snapshot",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/snapshot"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Scene Action",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Play a scene action (cut, auto, show_layer, …)",
       "UUID": "dev.mikanseilaboratory.kairos.action",
-      "PropertyInspectorPath": "propertyinspector/action.html"
+      "Name": "Scene Action",
+      "Icon": "images/actions/action",
+      "Tooltip": "Play a scene action (cut, auto, show_layer, …)",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/action"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Cut",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Play the scene :cut action",
       "UUID": "dev.mikanseilaboratory.kairos.cut",
-      "PropertyInspectorPath": "propertyinspector/cut.html"
+      "Name": "Cut",
+      "Icon": "images/actions/cut",
+      "Tooltip": "Play the scene :cut action",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/cut"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Auto",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Play the scene :auto action",
       "UUID": "dev.mikanseilaboratory.kairos.auto",
-      "PropertyInspectorPath": "propertyinspector/auto.html"
+      "Name": "Auto",
+      "Icon": "images/actions/auto",
+      "Tooltip": "Play the scene :auto action",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/auto"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "AUX Source",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Set an AUX bus source",
       "UUID": "dev.mikanseilaboratory.kairos.aux",
-      "PropertyInspectorPath": "propertyinspector/aux_source.html"
+      "Name": "AUX Source",
+      "Icon": "images/actions/aux-source",
+      "Tooltip": "Set an AUX bus source",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/aux-source"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Layer Source",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Set a layer sourceA or sourceB",
       "UUID": "dev.mikanseilaboratory.kairos.layer",
-      "PropertyInspectorPath": "propertyinspector/layer.html"
+      "Name": "Layer Source",
+      "Icon": "images/actions/layer",
+      "Tooltip": "Set a layer sourceA or sourceB",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/layer"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Force Source",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Assign a layer source immediately over TCP",
       "UUID": "dev.mikanseilaboratory.kairos.force-source",
-      "PropertyInspectorPath": "propertyinspector/force_source.html"
+      "Name": "Force Source",
+      "Icon": "images/actions/force-source",
+      "Tooltip": "Assign a layer source immediately over TCP",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/force-source"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Media Still",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Assign a media still to a layer over TCP",
       "UUID": "dev.mikanseilaboratory.kairos.media-still",
-      "PropertyInspectorPath": "propertyinspector/media_still.html"
+      "Name": "Media Still",
+      "Icon": "images/actions/media-still",
+      "Tooltip": "Assign a media still to a layer over TCP",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/media-still"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Layer Cut",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Layer CUT transition over TCP",
       "UUID": "dev.mikanseilaboratory.kairos.layer-cut",
-      "PropertyInspectorPath": "propertyinspector/layer_cut.html"
+      "Name": "Layer Cut",
+      "Icon": "images/actions/layer-cut",
+      "Tooltip": "Layer CUT transition over TCP",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/layer-cut"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Layer Auto",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Layer AUTO transition over TCP",
       "UUID": "dev.mikanseilaboratory.kairos.layer-auto",
-      "PropertyInspectorPath": "propertyinspector/layer_auto.html"
+      "Name": "Layer Auto",
+      "Icon": "images/actions/layer-auto",
+      "Tooltip": "Layer AUTO transition over TCP",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/layer-auto"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Player",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "RAM / clip player control over TCP",
       "UUID": "dev.mikanseilaboratory.kairos.player",
-      "PropertyInspectorPath": "propertyinspector/player.html"
+      "Name": "Player",
+      "Icon": "images/actions/player",
+      "Tooltip": "RAM / clip player control over TCP",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/player"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Audio Mute",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Mute or unmute the audio mixer over TCP",
       "UUID": "dev.mikanseilaboratory.kairos.audio-mute",
-      "PropertyInspectorPath": "propertyinspector/audio_mute.html"
+      "Name": "Audio Mute",
+      "Icon": "images/actions/audio-mute",
+      "Tooltip": "Mute or unmute the audio mixer over TCP",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/audio-mute"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Input Tally",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Show program/preview tally for an input",
       "UUID": "dev.mikanseilaboratory.kairos.input-tally",
-      "PropertyInspectorPath": "propertyinspector/input_tally.html"
+      "Name": "Input Tally",
+      "Icon": "images/actions/input-tally",
+      "Tooltip": "Show program/preview tally for an input",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/input-tally"
+        }
+      ]
     },
     {
-      "Icon": "images/plugin",
-      "Name": "Multiviewer Preset",
-      "States": [{ "Image": "images/plugin" }],
-      "Tooltip": "Recall a multiviewer preset",
       "UUID": "dev.mikanseilaboratory.kairos.multiviewer",
-      "PropertyInspectorPath": "propertyinspector/multiviewer.html"
+      "Name": "Multiviewer Preset",
+      "Icon": "images/actions/multiviewer",
+      "Tooltip": "Recall a multiviewer preset",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/keys/multiviewer"
+        }
+      ]
     }
   ]
 }
