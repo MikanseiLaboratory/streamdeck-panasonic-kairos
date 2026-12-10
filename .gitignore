@@ -9,3 +9,5 @@ plugin/**/bin/
 
 tools/marketplace/node_modules
 /marketplace/build
+pi/node_modules
+
