@@ -428,8 +428,8 @@ macro_rules! kairos_action {
                 payload: &Value,
                 ctx: &ActionContext<'_, Self::Settings, Self::State>,
             ) -> SdResult<()> {
-                let message: PiMessage = serde_json::from_value(payload.clone())
-                    .unwrap_or(PiMessage { event: None });
+                let message: PiMessage =
+                    serde_json::from_value(payload.clone()).unwrap_or(PiMessage { event: None });
                 let context = ctx.identity().context.clone();
                 ctx.state().on_pi_message($uuid, &context, message);
                 Ok(())
@@ -441,21 +441,36 @@ macro_rules! kairos_action {
 use crate::settings::PiMessage;
 
 kairos_action!(MacroAction, "dev.mikanseilaboratory.kairos.macro");
-kairos_action!(SceneMacroAction, "dev.mikanseilaboratory.kairos.scene-macro");
+kairos_action!(
+    SceneMacroAction,
+    "dev.mikanseilaboratory.kairos.scene-macro"
+);
 kairos_action!(SnapshotAction, "dev.mikanseilaboratory.kairos.snapshot");
 kairos_action!(SceneActionAction, "dev.mikanseilaboratory.kairos.action");
 kairos_action!(CutAction, "dev.mikanseilaboratory.kairos.cut");
 kairos_action!(AutoAction, "dev.mikanseilaboratory.kairos.auto");
 kairos_action!(AuxAction, "dev.mikanseilaboratory.kairos.aux");
 kairos_action!(LayerAction, "dev.mikanseilaboratory.kairos.layer");
-kairos_action!(ForceSourceAction, "dev.mikanseilaboratory.kairos.force-source");
-kairos_action!(MediaStillAction, "dev.mikanseilaboratory.kairos.media-still");
+kairos_action!(
+    ForceSourceAction,
+    "dev.mikanseilaboratory.kairos.force-source"
+);
+kairos_action!(
+    MediaStillAction,
+    "dev.mikanseilaboratory.kairos.media-still"
+);
 kairos_action!(LayerCutAction, "dev.mikanseilaboratory.kairos.layer-cut");
 kairos_action!(LayerAutoAction, "dev.mikanseilaboratory.kairos.layer-auto");
 kairos_action!(PlayerAction, "dev.mikanseilaboratory.kairos.player");
 kairos_action!(AudioMuteAction, "dev.mikanseilaboratory.kairos.audio-mute");
-kairos_action!(InputTallyAction, "dev.mikanseilaboratory.kairos.input-tally");
-kairos_action!(MultiviewerAction, "dev.mikanseilaboratory.kairos.multiviewer");
+kairos_action!(
+    InputTallyAction,
+    "dev.mikanseilaboratory.kairos.input-tally"
+);
+kairos_action!(
+    MultiviewerAction,
+    "dev.mikanseilaboratory.kairos.multiviewer"
+);
 
 /// Ensure the action registrations are linked into the binary.
 pub fn force_link() {

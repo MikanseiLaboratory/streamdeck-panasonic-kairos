@@ -172,7 +172,13 @@ impl AppState {
         let skip = skip_ok(action);
         tokio::spawn(async move {
             let (reply_tx, reply_rx) = oneshot::channel();
-            if tx.send(Work::Exec { job, reply: reply_tx }).is_err() {
+            if tx
+                .send(Work::Exec {
+                    job,
+                    reply: reply_tx,
+                })
+                .is_err()
+            {
                 outgoing.alert(&context);
                 return;
             }
@@ -368,11 +374,7 @@ impl AppState {
                 .collect();
             (connected, label, endpoints)
         };
-        self.to_pi(
-            &action,
-            context,
-            &PiOut::state(connected, label, endpoints),
-        );
+        self.to_pi(&action, context, &PiOut::state(connected, label, endpoints));
         self.push_connections(&action, context);
     }
 
@@ -428,7 +430,8 @@ impl AppState {
                     return;
                 };
                 for (context, binding) in watches {
-                    let light = crate::tally::light_for(&binding, &snap.scenes, &snap.auxes, &snap.inputs);
+                    let light =
+                        crate::tally::light_for(&binding, &snap.scenes, &snap.auxes, &snap.inputs);
                     outgoing.set_image(&context, light.map(image_data_uri));
                 }
             });
