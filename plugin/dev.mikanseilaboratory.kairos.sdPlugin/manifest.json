@@ -40,7 +40,8 @@
         {
           "Image": "images/keys/macro"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.scene-macro",
@@ -54,7 +55,8 @@
         {
           "Image": "images/keys/scene-macro"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.snapshot",
@@ -68,7 +70,8 @@
         {
           "Image": "images/keys/snapshot"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.action",
@@ -82,7 +85,8 @@
         {
           "Image": "images/keys/action"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.cut",
@@ -96,7 +100,8 @@
         {
           "Image": "images/keys/cut"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.auto",
@@ -110,7 +115,8 @@
         {
           "Image": "images/keys/auto"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.aux",
@@ -124,7 +130,8 @@
         {
           "Image": "images/keys/aux-source"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.layer",
@@ -138,7 +145,8 @@
         {
           "Image": "images/keys/layer"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.force-source",
@@ -152,7 +160,8 @@
         {
           "Image": "images/keys/force-source"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.media-still",
@@ -166,7 +175,8 @@
         {
           "Image": "images/keys/media-still"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.layer-cut",
@@ -180,7 +190,8 @@
         {
           "Image": "images/keys/layer-cut"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.layer-auto",
@@ -194,7 +205,8 @@
         {
           "Image": "images/keys/layer-auto"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.player",
@@ -208,7 +220,8 @@
         {
           "Image": "images/keys/player"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.audio-mute",
@@ -222,7 +235,8 @@
         {
           "Image": "images/keys/audio-mute"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.input-tally",
@@ -236,7 +250,8 @@
         {
           "Image": "images/keys/input-tally"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     },
     {
       "UUID": "dev.mikanseilaboratory.kairos.multiviewer",
@@ -250,7 +265,9 @@
         {
           "Image": "images/keys/multiviewer"
         }
-      ]
+      ],
+      "PropertyInspectorPath": "propertyinspector/index.html"
     }
-  ]
+  ],
+  "PropertyInspectorPath": "propertyinspector/index.html"
 }
