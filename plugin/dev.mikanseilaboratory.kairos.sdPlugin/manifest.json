@@ -4,7 +4,7 @@
   "Name": "KAIROS Remote",
   "Author": "MikanseiLaboratory",
   "Description": "KAIROS Remote puts a Panasonic KAIROS on your Stream Deck. Fire macros and scene actions, recall snapshots, run cut and auto on the main and layer buses, and see which input is live, all from the deck.\n\nKeys carry live tally: they follow the KAIROS program and preview buses, so the operator sees the same state the switcher does. Dials on Stream Deck + select AUX, layer and still sources with the live name on the strip.\n\n- Macros, scene macros, snapshots and scene actions\n- Cut and Auto on the main bus, plus layer cut and layer auto\n- AUX, layer and force source selection\n- Media stills, player control and audio mute\n- Input tally keys and multiviewer presets\n- Keys and Stream Deck + dials\n\nRequirements: a Panasonic KAIROS reachable over the network, Stream Deck 7.1 or later, Windows 10 or 11 (64-bit) or macOS 13 Ventura or later. The plugin only talks to your KAIROS on your own network and collects no data.\n\nListing artwork was created with AI assistance and edited by hand.",
-  "Version": "0.3.0.0",
+  "Version": "0.4.0.0",
   "Icon": "images/plugin",
   "Category": "KAIROS Remote",
   "CategoryIcon": "images/category",

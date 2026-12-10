@@ -1,5 +1,9 @@
 # Release notes
 
+## 0.4.0.0
+
+- Property inspector moved to `@mikanseilaboratory/streamdeck-pi-client` (React + Vite). Same fields and settings keys as before; the inspector now opens again because the manifest declares `PropertyInspectorPath` (it had been dropped when the Marketplace metadata was rewritten).
+- Not verified on hardware: build and `streamdeck validate` pass, but no deck or switcher was available.
 ## 0.3.0.0
 
 - Internal: the plugin host moved to `streamdeck-plugin` 0.2.0 (StreamDeckPluginRust). Actions,
