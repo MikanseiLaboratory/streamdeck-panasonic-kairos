@@ -349,3 +349,147 @@ mod tests {
         assert!(build_job(INPUT_TALLY, &settings()).is_err());
     }
 }
+
+// ---------------------------------------------------------------- Stream Deck host
+
+use serde_json::Value;
+use streamdeck_plugin::Result as SdResult;
+use streamdeck_plugin::{streamdeck_action, ActionContext, ActionPayload, KeypadAction};
+
+use crate::state::AppState;
+
+macro_rules! kairos_action {
+    ($name:ident, $uuid:literal) => {
+        #[derive(Default)]
+        pub struct $name;
+
+        #[streamdeck_action(uuid = $uuid, settings = ActionSettings, state = AppState)]
+        impl KeypadAction for $name {
+            async fn on_will_appear(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                let settings = ctx.settings();
+                ctx.state().watch_key($uuid, &context, &settings);
+                Ok(())
+            }
+
+            async fn on_will_disappear(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                ctx.state().unwatch_key(&ctx.identity().context);
+                Ok(())
+            }
+
+            async fn on_did_receive_settings(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                ctx.state().watch_key($uuid, &context, &ctx.settings());
+                Ok(())
+            }
+
+            async fn on_key_down(
+                &mut self,
+                _payload: &ActionPayload,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                let settings = ctx.settings();
+                ctx.state().run_action($uuid, &context, &settings);
+                Ok(())
+            }
+
+            async fn on_property_inspector_did_appear(
+                &mut self,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let context = ctx.identity().context.clone();
+                ctx.state().pi_opened($uuid, &context);
+                Ok(())
+            }
+
+            async fn on_property_inspector_did_disappear(
+                &mut self,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                ctx.state().pi_closed(&ctx.identity().context);
+                Ok(())
+            }
+
+            async fn on_property_inspector_message(
+                &mut self,
+                payload: &Value,
+                ctx: &ActionContext<'_, Self::Settings, Self::State>,
+            ) -> SdResult<()> {
+                let message: PiMessage =
+                    serde_json::from_value(payload.clone()).unwrap_or(PiMessage { event: None });
+                let context = ctx.identity().context.clone();
+                ctx.state().on_pi_message($uuid, &context, message);
+                Ok(())
+            }
+        }
+    };
+}
+
+use crate::settings::PiMessage;
+
+kairos_action!(MacroAction, "dev.mikanseilaboratory.kairos.macro");
+kairos_action!(
+    SceneMacroAction,
+    "dev.mikanseilaboratory.kairos.scene-macro"
+);
+kairos_action!(SnapshotAction, "dev.mikanseilaboratory.kairos.snapshot");
+kairos_action!(SceneActionAction, "dev.mikanseilaboratory.kairos.action");
+kairos_action!(CutAction, "dev.mikanseilaboratory.kairos.cut");
+kairos_action!(AutoAction, "dev.mikanseilaboratory.kairos.auto");
+kairos_action!(AuxAction, "dev.mikanseilaboratory.kairos.aux");
+kairos_action!(LayerAction, "dev.mikanseilaboratory.kairos.layer");
+kairos_action!(
+    ForceSourceAction,
+    "dev.mikanseilaboratory.kairos.force-source"
+);
+kairos_action!(
+    MediaStillAction,
+    "dev.mikanseilaboratory.kairos.media-still"
+);
+kairos_action!(LayerCutAction, "dev.mikanseilaboratory.kairos.layer-cut");
+kairos_action!(LayerAutoAction, "dev.mikanseilaboratory.kairos.layer-auto");
+kairos_action!(PlayerAction, "dev.mikanseilaboratory.kairos.player");
+kairos_action!(AudioMuteAction, "dev.mikanseilaboratory.kairos.audio-mute");
+kairos_action!(
+    InputTallyAction,
+    "dev.mikanseilaboratory.kairos.input-tally"
+);
+kairos_action!(
+    MultiviewerAction,
+    "dev.mikanseilaboratory.kairos.multiviewer"
+);
+
+/// Ensure the action registrations are linked into the binary.
+pub fn force_link() {
+    let _ = (
+        std::any::TypeId::of::<MacroAction>(),
+        std::any::TypeId::of::<SceneMacroAction>(),
+        std::any::TypeId::of::<SnapshotAction>(),
+        std::any::TypeId::of::<SceneActionAction>(),
+        std::any::TypeId::of::<CutAction>(),
+        std::any::TypeId::of::<AutoAction>(),
+        std::any::TypeId::of::<AuxAction>(),
+        std::any::TypeId::of::<LayerAction>(),
+        std::any::TypeId::of::<ForceSourceAction>(),
+        std::any::TypeId::of::<MediaStillAction>(),
+        std::any::TypeId::of::<LayerCutAction>(),
+        std::any::TypeId::of::<LayerAutoAction>(),
+        std::any::TypeId::of::<PlayerAction>(),
+        std::any::TypeId::of::<AudioMuteAction>(),
+        std::any::TypeId::of::<InputTallyAction>(),
+        std::any::TypeId::of::<MultiviewerAction>(),
+    );
+}
