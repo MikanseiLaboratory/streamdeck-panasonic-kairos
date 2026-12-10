@@ -1,0 +1,276 @@
+{
+  "uuid": "dev.mikanseilaboratory.kairos",
+  "plugin": "plugin/dev.mikanseilaboratory.kairos.sdPlugin",
+  "product": "KAIROS Remote",
+  "wordmark": [
+    "KAIROS",
+    "Remote"
+  ],
+  "accent": "#3b82f6",
+  "mark": "deck",
+  "device": "mk2",
+  "backdrops": {
+    "hero": "hero-kairos.png",
+    "feature": "hero-kairos.png",
+    "glow": "icon-backdrop.png"
+  },
+  "chips": [
+    "Windows",
+    "macOS",
+    "Stream Deck XL",
+    "Stream Deck +"
+  ],
+  "glyphs": {
+    "macro": "macro",
+    "scene-macro": "grid",
+    "snapshot": "memory",
+    "action": "play",
+    "cut": "cut",
+    "auto": "auto",
+    "aux": "aux",
+    "layer": "layer",
+    "force-source": "crosshair",
+    "media-still": "still",
+    "layer-cut": "split",
+    "layer-auto": "split",
+    "player": "play",
+    "audio-mute": "mute",
+    "input-tally": "tally",
+    "multiviewer": "grid"
+  },
+  "thumbnail": {
+    "eyebrow": "STREAM DECK PLUGIN",
+    "subtitle": "Control a Panasonic KAIROS from one deck.",
+    "bullets": [
+      "Macros, snapshots and scene actions",
+      "Cut and auto on the main and layer buses",
+      "Tally keys that follow the live input"
+    ]
+  },
+  "deck": [
+    {
+      "glyph": "macro",
+      "label": "MACRO",
+      "bar": null
+    },
+    {
+      "glyph": "grid",
+      "label": "SCENE",
+      "bar": null
+    },
+    {
+      "glyph": "memory",
+      "label": "SNAP",
+      "bar": null
+    },
+    {
+      "glyph": "play",
+      "label": "ACTION",
+      "bar": null
+    },
+    {
+      "glyph": "cut",
+      "label": "CUT",
+      "bar": "amber"
+    },
+    {
+      "glyph": "auto",
+      "label": "AUTO",
+      "bar": "amber"
+    },
+    {
+      "glyph": "aux",
+      "label": "AUX",
+      "bar": null
+    },
+    {
+      "glyph": "layer",
+      "label": "LAYER",
+      "bar": null
+    },
+    {
+      "glyph": "crosshair",
+      "label": "FORCE",
+      "bar": null
+    },
+    {
+      "glyph": "still",
+      "label": "STILL",
+      "bar": null
+    },
+    {
+      "glyph": "split",
+      "label": "L-CUT",
+      "bar": null
+    },
+    {
+      "glyph": "split",
+      "label": "L-AUTO",
+      "bar": null
+    },
+    {
+      "glyph": "play",
+      "label": "PLAYER",
+      "bar": null
+    },
+    {
+      "glyph": "mute",
+      "label": "MUTE",
+      "bar": "program"
+    },
+    {
+      "glyph": "tally",
+      "label": "TALLY",
+      "bar": "preview"
+    }
+  ],
+  "gallery": [
+    {
+      "scene": "deck",
+      "slug": "tally",
+      "backdrop": "hero",
+      "eyebrow": "LIVE TALLY",
+      "title": "Tally that follows KAIROS",
+      "body": "Program, preview and layer state on the key.",
+      "bullets": [
+        "Red while the input is on air",
+        "Green while it sits on preview",
+        "Layer keys report their own bus"
+      ],
+      "footnote": "Keys follow the KAIROS state, whichever operator changed it."
+    },
+    {
+      "scene": "panel",
+      "slug": "dials",
+      "backdrop": "feature",
+      "eyebrow": "STREAM DECK +",
+      "title": "Dials that read back",
+      "body": "Pick a source, see the name on the strip.",
+      "footnote": "AUX, layer and still selection, with the live name from KAIROS.",
+      "cells": [
+        {
+          "glyph": "aux",
+          "label": "AUX source",
+          "value": "In 4",
+          "fill": 0.44
+        },
+        {
+          "glyph": "layer",
+          "label": "Layer",
+          "value": "Layer 2",
+          "fill": 0.6
+        },
+        {
+          "glyph": "still",
+          "label": "Still",
+          "value": "Logo A",
+          "fill": 0.35
+        },
+        {
+          "glyph": "tally",
+          "label": "Tally",
+          "value": "On air",
+          "fill": 0.82
+        }
+      ]
+    },
+    {
+      "scene": "tiles",
+      "slug": "functions",
+      "backdrop": "hero",
+      "eyebrow": "EVERY FUNCTION",
+      "title": "Built for KAIROS",
+      "bullets": [
+        "Macros, snapshots and scene actions",
+        "Cut, auto, layer and force source",
+        "Media stills, player and audio mute",
+        "16 actions, keypad and Stream Deck + dials"
+      ],
+      "cells": [
+        {
+          "glyph": "macro",
+          "label": "MACRO",
+          "bar": null
+        },
+        {
+          "glyph": "grid",
+          "label": "SCENE",
+          "bar": null
+        },
+        {
+          "glyph": "memory",
+          "label": "SNAP",
+          "bar": null
+        },
+        {
+          "glyph": "play",
+          "label": "ACTION",
+          "bar": null
+        },
+        {
+          "glyph": "cut",
+          "label": "CUT",
+          "bar": "amber"
+        },
+        {
+          "glyph": "auto",
+          "label": "AUTO",
+          "bar": "amber"
+        },
+        {
+          "glyph": "aux",
+          "label": "AUX",
+          "bar": null
+        },
+        {
+          "glyph": "layer",
+          "label": "LAYER",
+          "bar": null
+        },
+        {
+          "glyph": "crosshair",
+          "label": "FORCE",
+          "bar": null
+        },
+        {
+          "glyph": "still",
+          "label": "STILL",
+          "bar": null
+        },
+        {
+          "glyph": "split",
+          "label": "L-CUT",
+          "bar": null
+        },
+        {
+          "glyph": "mute",
+          "label": "MUTE",
+          "bar": "program"
+        },
+        {
+          "glyph": "tally",
+          "label": "TALLY",
+          "bar": "preview"
+        },
+        {
+          "glyph": "grid",
+          "label": "MULTI",
+          "bar": null
+        },
+        {
+          "glyph": "play",
+          "label": "PLAYER",
+          "bar": null
+        },
+        {
+          "glyph": "knob",
+          "label": "DIAL",
+          "bar": null
+        }
+      ]
+    }
+  ],
+  "fileNames": {
+    "aux": "aux-source"
+  }
+}
