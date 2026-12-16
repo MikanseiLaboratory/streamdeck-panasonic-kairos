@@ -9,11 +9,6 @@
   "accent": "#3b82f6",
   "mark": "deck",
   "device": "mk2",
-  "backdrops": {
-    "hero": "hero-kairos.png",
-    "feature": "hero-kairos.png",
-    "glow": "icon-backdrop.png"
-  },
   "chips": [
     "Windows",
     "macOS",

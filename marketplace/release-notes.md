@@ -1,5 +1,10 @@
 # Release notes
 
+## 0.4.1.0
+
+- The listing media is drawn by the repository's own build script: the background is an SVG gradient and every deck, key and label comes from the plugin's rendering code.
+- The description in the manifest no longer carries the artwork note and now matches the Marketplace listing text.
+
 ## 0.4.0.0
 
 - Property inspector moved to `@mikanseilaboratory/streamdeck-pi-client` (React + Vite). Same fields and settings keys as before; the inspector now opens again because the manifest declares `PropertyInspectorPath` (it had been dropped when the Marketplace metadata was rewritten).
